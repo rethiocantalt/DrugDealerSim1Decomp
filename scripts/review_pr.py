@@ -242,6 +242,7 @@ def main(argv):
     ap.add_argument("--repo", default=".", help="Path to the git clone (default: cwd)")
     ap.add_argument("--base", default="origin/main", help="Base ref for the changed-files diff")
     ap.add_argument("--prove", action="store_true", help="Run prove.py for semantic rows (slow)")
+    ap.add_argument("--since", help="Only review rows whose address is not in <ref>'s results*.csv (incremental re-review)")
     ap.add_argument("--json", action="store_true", help="JSON output")
     args = ap.parse_args(argv)
 
@@ -257,12 +258,16 @@ def main(argv):
     files = changed_files(repo, args.base, ref)
     tree = tree_files(repo, ref)
     rows = collect_rows(repo, ref)
+    if args.since:
+        seen = {canon_addr(r.get("addr")) for r in collect_rows(repo, args.since)}
+        rows = [r for r in rows if canon_addr(r.get("addr")) not in seen]
 
     if not rows:
         out = {"pr": args.pr, "ref": ref, "rows": [], "ok": True,
-               "note": "no results rows in the PR (claim-only?)"}
+               "note": ("no new results rows since " + args.since) if args.since
+                       else "no results rows in the PR (claim-only?)"}
         print(json.dumps(out, indent=2) if args.json else
-              f"{ref}: no results rows in the PR (claim-only?) - nothing to verify")
+              f"{ref}: {out['note']} - nothing to verify")
         return 0
 
     # Materialize the PR tree so sources see their real relative paths.
