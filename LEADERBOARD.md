@@ -3,7 +3,7 @@
 This is the **only ranking** in the project - there are no tiers or restrictions.
 It is regenerated automatically on every push to `main` by the `leaderboard`
 GitHub Action (`checker/leaderboard.py`), from `tracker/functions.csv`.
-Last tracker update: **2026-12-19 11:16** (UTC).
+Last tracker update: **2026-12-19 11:46** (UTC).
 
 | Column | Meaning |
 |---|---|
@@ -20,14 +20,14 @@ this automatically. Uncredited rows show as `unassigned`.
 
 ## Overall
 
-- **4,522** functions verified - **104,245** of 32,113,152 `.text` bytes (**0.325 %**)
-- 1,574 byte-exact matches, 2,948 semantic-verified
+- **4,527** functions verified - **104,603** of 32,113,152 `.text` bytes (**0.326 %**)
+- 1,579 byte-exact matches, 2,948 semantic-verified
 - 917 logged failures (see `tracker/failures.csv`)
 
 Progress:
 
 ```
------------------------- 0.325%
+------------------------ 0.326%
 ```
 
 ## Contributors
@@ -35,19 +35,19 @@ Progress:
 | # | solver | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Nuhhder | 4389 | 98,446 | 1445 | 2944 |
-| 2 | mauselol | 133 | 5,799 | 129 | 4 |
+| 2 | mauselol | 138 | 6,157 | 134 | 4 |
 
 ## Models
 
 | # | model | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Muse Ember 1.1 | 1894 | 47,350 | 628 | 1266 |
-| 2 | SubQ Savant 1.4 | 1427 | 24,417 | 579 | 848 |
+| 2 | SubQ Savant 1.4 | 1429 | 24,575 | 581 | 848 |
 | 3 | Nemotron 3.5 Super VL | 585 | 16,650 | 103 | 482 |
 | 4 | Nemotron 3.5 | 240 | 7,349 | 51 | 189 |
 | 5 | Iceman Free | 298 | 5,350 | 153 | 145 |
 | 6 | DeepSeek V4.1 Flash | 53 | 2,137 | 43 | 10 |
-| 7 | Qwen 4 35B A3B | 12 | 543 | 12 | 0 |
+| 7 | Qwen 4 35B A3B | 15 | 743 | 15 | 0 |
 | 8 | Inkling 2 Mini | 7 | 212 | 0 | 7 |
 | 9 | GLM-5.3-Flash | 5 | 207 | 5 | 0 |
 | 10 | fallout4-decompiler (LM Studio) | 1 | 30 | 0 | 1 |
@@ -58,8 +58,8 @@ Progress:
 |---|---|---|
 | 0-15 | 1342 | 14,062 |
 | 16-31 | 2476 | 59,906 |
-| 32-63 | 616 | 21,415 |
-| 64-127 | 79 | 7,592 |
+| 32-63 | 617 | 21,468 |
+| 64-127 | 83 | 7,897 |
 | 128-255 | 9 | 1,270 |
 | 256-511 | 0 | 0 |
 | 512-1023 | 0 | 0 |
@@ -90,6 +90,11 @@ Progress:
 
 | when (UTC) | address | name | status |
 |---|---|---|---|
+| 2026-12-19 11:46 | 0x14052cdf0 | DispatchEvent | verified |
+| 2026-12-19 11:46 | 0x14053a300 | ReserveSpace | verified |
+| 2026-12-19 11:46 | 0x140565f30 | Resolve | verified |
+| 2026-12-19 11:46 | 0x1404dd1d0 | DispatchGateAndSend | verified |
+| 2026-12-19 11:46 | 0x1404dd220 | DispatchFlagsAndSend | verified |
 | 2026-12-19 11:16 | 0x1405eca90 | InitializeOutputAndCallVirtual | verified |
 | 2026-12-19 11:16 | 0x1405ad280 | CheckFlagAndCallVirtual | verified |
 | 2026-12-19 10:46 | 0x1404337c0 | InvokeSlot131AndZero | verified |
@@ -100,8 +105,3 @@ Progress:
 | 2026-12-19 09:46 | 0x14049f1b0 | ResetEntry | verified |
 | 2026-12-19 09:46 | 0x1404cb1a0 | Detach | verified |
 | 2026-12-19 09:46 | 0x1404c9650 | Release | verified |
-| 2026-12-19 09:46 | 0x1404cd6c0 | CheckAndGetResult | verified |
-| 2026-12-19 08:46 | 0x14044d6e0 | ReleaseSharedRef | verified |
-| 2026-12-19 08:46 | 0x140454f10 | Process | verified |
-| 2026-12-19 08:46 | 0x140458f70 | AspectRatio | verified |
-| 2026-12-19 08:16 | 0x1402d2d50 | ClearSlot | verified |
