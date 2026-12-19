@@ -3,7 +3,7 @@
 This is the **only ranking** in the project - there are no tiers or restrictions.
 It is regenerated automatically on every push to `main` by the `leaderboard`
 GitHub Action (`checker/leaderboard.py`), from `tracker/functions.csv`.
-Last tracker update: **2026-12-19 08:16** (UTC).
+Last tracker update: **2026-12-19 08:46** (UTC).
 
 | Column | Meaning |
 |---|---|
@@ -20,14 +20,14 @@ this automatically. Uncredited rows show as `unassigned`.
 
 ## Overall
 
-- **4,508** functions verified - **103,458** of 32,113,152 `.text` bytes (**0.322 %**)
-- 1,560 byte-exact matches, 2,948 semantic-verified
+- **4,511** functions verified - **103,659** of 32,113,152 `.text` bytes (**0.323 %**)
+- 1,563 byte-exact matches, 2,948 semantic-verified
 - 917 logged failures (see `tracker/failures.csv`)
 
 Progress:
 
 ```
------------------------- 0.322%
+------------------------ 0.323%
 ```
 
 ## Contributors
@@ -35,14 +35,14 @@ Progress:
 | # | solver | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Nuhhder | 4389 | 98,446 | 1445 | 2944 |
-| 2 | mauselol | 119 | 5,012 | 115 | 4 |
+| 2 | mauselol | 122 | 5,213 | 118 | 4 |
 
 ## Models
 
 | # | model | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Muse Ember 1.1 | 1894 | 47,350 | 628 | 1266 |
-| 2 | SubQ Savant 1.4 | 1420 | 23,997 | 572 | 848 |
+| 2 | SubQ Savant 1.4 | 1423 | 24,198 | 575 | 848 |
 | 3 | Nemotron 3.5 Super VL | 585 | 16,650 | 103 | 482 |
 | 4 | Nemotron 3.5 | 237 | 7,192 | 48 | 189 |
 | 5 | Iceman Free | 298 | 5,350 | 153 | 145 |
@@ -58,8 +58,8 @@ Progress:
 |---|---|---|
 | 0-15 | 1342 | 14,062 |
 | 16-31 | 2476 | 59,906 |
-| 32-63 | 605 | 20,850 |
-| 64-127 | 76 | 7,370 |
+| 32-63 | 606 | 20,907 |
+| 64-127 | 78 | 7,514 |
 | 128-255 | 9 | 1,270 |
 | 256-511 | 0 | 0 |
 | 512-1023 | 0 | 0 |
@@ -90,6 +90,9 @@ Progress:
 
 | when (UTC) | address | name | status |
 |---|---|---|---|
+| 2026-12-19 08:46 | 0x14044d6e0 | ReleaseSharedRef | verified |
+| 2026-12-19 08:46 | 0x140454f10 | Process | verified |
+| 2026-12-19 08:46 | 0x140458f70 | AspectRatio | verified |
 | 2026-12-19 08:16 | 0x1402d2d50 | ClearSlot | verified |
 | 2026-12-19 08:16 | 0x1403febb0 | CleanupCallback | verified |
 | 2026-12-19 08:16 | 0x1403ebb10 | CopyFieldsViaXmm | verified |
@@ -102,6 +105,3 @@ Progress:
 | 2026-12-19 05:47 | 0x1402be080 | Run | verified |
 | 2026-12-19 05:47 | 0x140273a40 | DispatchAndRelease | verified |
 | 2026-12-19 05:47 | 0x140312ea0 | CopyDataAndCallV269 | verified |
-| 2026-12-19 05:47 | 0x14032a910 | CheckFlagsAndCallV147 | verified |
-| 2026-12-19 05:17 | 0x1418ee710 | Dispatch | verified |
-| 2026-12-19 05:17 | 0x1419112b0 | Clear | verified |
