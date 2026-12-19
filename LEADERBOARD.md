@@ -3,7 +3,7 @@
 This is the **only ranking** in the project - there are no tiers or restrictions.
 It is regenerated automatically on every push to `main` by the `leaderboard`
 GitHub Action (`checker/leaderboard.py`), from `tracker/functions.csv`.
-Last tracker update: **2026-12-19 08:46** (UTC).
+Last tracker update: **2026-12-19 09:46** (UTC).
 
 | Column | Meaning |
 |---|---|
@@ -20,8 +20,8 @@ this automatically. Uncredited rows show as `unassigned`.
 
 ## Overall
 
-- **4,511** functions verified - **103,659** of 32,113,152 `.text` bytes (**0.323 %**)
-- 1,563 byte-exact matches, 2,948 semantic-verified
+- **4,515** functions verified - **103,878** of 32,113,152 `.text` bytes (**0.323 %**)
+- 1,567 byte-exact matches, 2,948 semantic-verified
 - 917 logged failures (see `tracker/failures.csv`)
 
 Progress:
@@ -35,14 +35,14 @@ Progress:
 | # | solver | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Nuhhder | 4389 | 98,446 | 1445 | 2944 |
-| 2 | mauselol | 122 | 5,213 | 118 | 4 |
+| 2 | mauselol | 126 | 5,432 | 122 | 4 |
 
 ## Models
 
 | # | model | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Muse Ember 1.1 | 1894 | 47,350 | 628 | 1266 |
-| 2 | SubQ Savant 1.4 | 1423 | 24,198 | 575 | 848 |
+| 2 | SubQ Savant 1.4 | 1427 | 24,417 | 579 | 848 |
 | 3 | Nemotron 3.5 Super VL | 585 | 16,650 | 103 | 482 |
 | 4 | Nemotron 3.5 | 237 | 7,192 | 48 | 189 |
 | 5 | Iceman Free | 298 | 5,350 | 153 | 145 |
@@ -58,8 +58,8 @@ Progress:
 |---|---|---|
 | 0-15 | 1342 | 14,062 |
 | 16-31 | 2476 | 59,906 |
-| 32-63 | 606 | 20,907 |
-| 64-127 | 78 | 7,514 |
+| 32-63 | 609 | 21,048 |
+| 64-127 | 79 | 7,592 |
 | 128-255 | 9 | 1,270 |
 | 256-511 | 0 | 0 |
 | 512-1023 | 0 | 0 |
@@ -90,6 +90,10 @@ Progress:
 
 | when (UTC) | address | name | status |
 |---|---|---|---|
+| 2026-12-19 09:46 | 0x14049f1b0 | ResetEntry | verified |
+| 2026-12-19 09:46 | 0x1404cb1a0 | Detach | verified |
+| 2026-12-19 09:46 | 0x1404c9650 | Release | verified |
+| 2026-12-19 09:46 | 0x1404cd6c0 | CheckAndGetResult | verified |
 | 2026-12-19 08:46 | 0x14044d6e0 | ReleaseSharedRef | verified |
 | 2026-12-19 08:46 | 0x140454f10 | Process | verified |
 | 2026-12-19 08:46 | 0x140458f70 | AspectRatio | verified |
@@ -101,7 +105,3 @@ Progress:
 | 2026-12-19 06:46 | 0x14038fcc0 | Forward | verified |
 | 2026-12-19 06:17 | 0x1402cd8f0 | ProcessAll | verified |
 | 2026-12-19 06:17 | 0x140332510 | AdjustCounterAndCallV270 | verified |
-| 2026-12-19 05:47 | 0x1402beb30 | Run | verified |
-| 2026-12-19 05:47 | 0x1402be080 | Run | verified |
-| 2026-12-19 05:47 | 0x140273a40 | DispatchAndRelease | verified |
-| 2026-12-19 05:47 | 0x140312ea0 | CopyDataAndCallV269 | verified |
