@@ -3,7 +3,10 @@ gate and the dashboard). One model = one leaderboard entry."""
 
 
 def canon_solver(name):
-    return "Nuhhder"
+    raw = (name or "").strip()
+    if not raw or raw.lower() == "auto":
+        return "Nuhhder"  # repo owner default when a row carries no explicit solver
+    return raw
 
 
 def canon_model(name):
