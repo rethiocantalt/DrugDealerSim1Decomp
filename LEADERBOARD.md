@@ -3,7 +3,7 @@
 This is the **only ranking** in the project - there are no tiers or restrictions.
 It is regenerated automatically on every push to `main` by the `leaderboard`
 GitHub Action (`checker/leaderboard.py`), from `tracker/functions.csv`.
-Last tracker update: **2026-12-19 02:12** (UTC).
+Last tracker update: **2026-12-19 02:19** (UTC).
 
 | Column | Meaning |
 |---|---|
@@ -20,14 +20,14 @@ this automatically. Uncredited rows show as `unassigned`.
 
 ## Overall
 
-- **4,393** functions verified - **98,590** of 32,113,152 `.text` bytes (**0.307 %**)
-- 1,445 byte-exact matches, 2,948 semantic-verified
+- **4,402** functions verified - **99,000** of 32,113,152 `.text` bytes (**0.308 %**)
+- 1,454 byte-exact matches, 2,948 semantic-verified
 - 917 logged failures (see `tracker/failures.csv`)
 
 Progress:
 
 ```
------------------------- 0.307%
+------------------------ 0.308%
 ```
 
 ## Contributors
@@ -35,15 +35,15 @@ Progress:
 | # | solver | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Nuhhder | 4389 | 98,446 | 1445 | 2944 |
-| 2 | mauselol | 4 | 144 | 0 | 4 |
+| 2 | mauselol | 13 | 554 | 9 | 4 |
 
 ## Models
 
 | # | model | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Muse Ember 1.1 | 1894 | 47,350 | 628 | 1266 |
-| 2 | SubQ Savant 1.4 | 1350 | 21,031 | 502 | 848 |
-| 3 | Nemotron 3.5 Super VL | 574 | 16,253 | 92 | 482 |
+| 2 | SubQ Savant 1.4 | 1356 | 21,329 | 508 | 848 |
+| 3 | Nemotron 3.5 Super VL | 577 | 16,365 | 95 | 482 |
 | 4 | Nemotron 3.5 | 216 | 6,227 | 27 | 189 |
 | 5 | Iceman Free | 298 | 5,350 | 153 | 145 |
 | 6 | DeepSeek V4.1 Flash | 53 | 2,137 | 43 | 10 |
@@ -56,7 +56,7 @@ Progress:
 |---|---|---|
 | 0-15 | 1342 | 14,062 |
 | 16-31 | 2475 | 59,889 |
-| 32-63 | 500 | 16,671 |
+| 32-63 | 509 | 17,081 |
 | 64-127 | 67 | 6,698 |
 | 128-255 | 9 | 1,270 |
 | 256-511 | 0 | 0 |
@@ -88,18 +88,18 @@ Progress:
 
 | when (UTC) | address | name | status |
 |---|---|---|---|
+| 2026-12-19 02:19 | 0x1401ee350 | InvokeCallback | verified |
+| 2026-12-19 02:19 | 0x140239fd0 | EnsureField100 | verified |
+| 2026-12-19 02:19 | 0x14023b080 | ReleaseObject | verified |
+| 2026-12-19 02:19 | 0x14023f380 | EnsureField100Forced | verified |
+| 2026-12-19 02:19 | 0x14026fc90 | Classify | verified |
+| 2026-12-19 02:19 | 0x140271520 | FoldValue | verified |
+| 2026-12-19 02:19 | 0x1402bfde0 | CallSlot4WithOutParam | verified |
+| 2026-12-19 02:19 | 0x1402c2b70 | CallSlot3AddField28 | verified |
+| 2026-12-19 02:19 | 0x1402c6220 | CheckSlot10NonNull | verified |
 | 2026-12-19 02:12 | 0x1402bc920 | ForwardSecondArgument | verified_semantic |
 | 2026-12-19 02:12 | 0x1406f6470 | ForwardFourthArgument | verified_semantic |
 | 2026-12-19 02:12 | 0x1415a6120 | ForwardPayload | verified_semantic |
 | 2026-12-19 02:12 | 0x14040c030 | ForwardToHandler | verified_semantic |
 | 2026-12-18 17:36 | 0x1404a7b60 | RegisterCalcSegmentDistanceToLeader | verified_semantic |
 | 2026-12-18 17:36 | 0x1404a7b90 | RegisterGetNextSingletonData | verified_semantic |
-| 2026-12-18 17:34 | 0x1404a7a70 | GetHeatPower | verified_semantic |
-| 2026-12-18 17:34 | 0x1404a7aa0 | RegisterGetAirProfile | verified_semantic |
-| 2026-12-18 17:34 | 0x1404a7ad0 | RegisterRetName | verified_semantic |
-| 2026-12-18 17:34 | 0x1404a7b00 | RegisterCheckForSubstanceEffects | verified_semantic |
-| 2026-12-18 17:34 | 0x1404a7b30 | RegisterAddMinutes | verified_semantic |
-| 2026-12-18 17:30 | 0x1404a31e0 | InitAsFactor | verified_semantic |
-| 2026-12-18 17:30 | 0x1404a3210 | InitAsFactorEx | verified_semantic |
-| 2026-12-18 17:30 | 0x1404a3240 | ApplySubstance | verified_semantic |
-| 2026-12-18 17:30 | 0x1404a3270 | CanSaveDependedInstancesInit | verified_semantic |
