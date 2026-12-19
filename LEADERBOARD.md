@@ -3,7 +3,7 @@
 This is the **only ranking** in the project - there are no tiers or restrictions.
 It is regenerated automatically on every push to `main` by the `leaderboard`
 GitHub Action (`checker/leaderboard.py`), from `tracker/functions.csv`.
-Last tracker update: **2026-12-19 11:46** (UTC).
+Last tracker update: **2026-12-19 12:16** (UTC).
 
 | Column | Meaning |
 |---|---|
@@ -20,8 +20,8 @@ this automatically. Uncredited rows show as `unassigned`.
 
 ## Overall
 
-- **4,527** functions verified - **104,603** of 32,113,152 `.text` bytes (**0.326 %**)
-- 1,579 byte-exact matches, 2,948 semantic-verified
+- **4,528** functions verified - **104,651** of 32,113,152 `.text` bytes (**0.326 %**)
+- 1,580 byte-exact matches, 2,948 semantic-verified
 - 917 logged failures (see `tracker/failures.csv`)
 
 Progress:
@@ -35,7 +35,7 @@ Progress:
 | # | solver | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Nuhhder | 4389 | 98,446 | 1445 | 2944 |
-| 2 | mauselol | 138 | 6,157 | 134 | 4 |
+| 2 | mauselol | 139 | 6,205 | 135 | 4 |
 
 ## Models
 
@@ -43,7 +43,7 @@ Progress:
 |---|---|---|---|---|---|
 | 1 | Muse Ember 1.1 | 1894 | 47,350 | 628 | 1266 |
 | 2 | SubQ Savant 1.4 | 1429 | 24,575 | 581 | 848 |
-| 3 | Nemotron 3.5 Super VL | 585 | 16,650 | 103 | 482 |
+| 3 | Nemotron 3.5 Super VL | 586 | 16,698 | 104 | 482 |
 | 4 | Nemotron 3.5 | 240 | 7,349 | 51 | 189 |
 | 5 | Iceman Free | 298 | 5,350 | 153 | 145 |
 | 6 | DeepSeek V4.1 Flash | 53 | 2,137 | 43 | 10 |
@@ -58,7 +58,7 @@ Progress:
 |---|---|---|
 | 0-15 | 1342 | 14,062 |
 | 16-31 | 2476 | 59,906 |
-| 32-63 | 617 | 21,468 |
+| 32-63 | 618 | 21,516 |
 | 64-127 | 83 | 7,897 |
 | 128-255 | 9 | 1,270 |
 | 256-511 | 0 | 0 |
@@ -90,6 +90,7 @@ Progress:
 
 | when (UTC) | address | name | status |
 |---|---|---|---|
+| 2026-12-19 12:16 | 0x140737850 | NotifyAndClear | verified |
 | 2026-12-19 11:46 | 0x14052cdf0 | DispatchEvent | verified |
 | 2026-12-19 11:46 | 0x14053a300 | ReserveSpace | verified |
 | 2026-12-19 11:46 | 0x140565f30 | Resolve | verified |
@@ -104,4 +105,3 @@ Progress:
 | 2026-12-19 10:16 | 0x1404e5850 | DispatchWithFlag | verified |
 | 2026-12-19 09:46 | 0x14049f1b0 | ResetEntry | verified |
 | 2026-12-19 09:46 | 0x1404cb1a0 | Detach | verified |
-| 2026-12-19 09:46 | 0x1404c9650 | Release | verified |
