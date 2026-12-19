@@ -3,7 +3,7 @@
 This is the **only ranking** in the project - there are no tiers or restrictions.
 It is regenerated automatically on every push to `main` by the `leaderboard`
 GitHub Action (`checker/leaderboard.py`), from `tracker/functions.csv`.
-Last tracker update: **2026-12-19 02:50** (UTC).
+Last tracker update: **2026-12-19 03:20** (UTC).
 
 | Column | Meaning |
 |---|---|
@@ -20,14 +20,14 @@ this automatically. Uncredited rows show as `unassigned`.
 
 ## Overall
 
-- **4,416** functions verified - **99,638** of 32,113,152 `.text` bytes (**0.310 %**)
-- 1,468 byte-exact matches, 2,948 semantic-verified
+- **4,446** functions verified - **100,748** of 32,113,152 `.text` bytes (**0.314 %**)
+- 1,498 byte-exact matches, 2,948 semantic-verified
 - 917 logged failures (see `tracker/failures.csv`)
 
 Progress:
 
 ```
------------------------- 0.310%
+------------------------ 0.314%
 ```
 
 ## Contributors
@@ -35,15 +35,15 @@ Progress:
 | # | solver | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Nuhhder | 4389 | 98,446 | 1445 | 2944 |
-| 2 | mauselol | 27 | 1,192 | 23 | 4 |
+| 2 | mauselol | 57 | 2,302 | 53 | 4 |
 
 ## Models
 
 | # | model | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Muse Ember 1.1 | 1894 | 47,350 | 628 | 1266 |
-| 2 | SubQ Savant 1.4 | 1364 | 21,725 | 516 | 848 |
-| 3 | Nemotron 3.5 Super VL | 578 | 16,382 | 96 | 482 |
+| 2 | SubQ Savant 1.4 | 1390 | 22,685 | 542 | 848 |
+| 3 | Nemotron 3.5 Super VL | 582 | 16,532 | 100 | 482 |
 | 4 | Nemotron 3.5 | 221 | 6,452 | 32 | 189 |
 | 5 | Iceman Free | 298 | 5,350 | 153 | 145 |
 | 6 | DeepSeek V4.1 Flash | 53 | 2,137 | 43 | 10 |
@@ -56,7 +56,7 @@ Progress:
 |---|---|---|
 | 0-15 | 1342 | 14,062 |
 | 16-31 | 2476 | 59,906 |
-| 32-63 | 522 | 17,702 |
+| 32-63 | 552 | 18,812 |
 | 64-127 | 67 | 6,698 |
 | 128-255 | 9 | 1,270 |
 | 256-511 | 0 | 0 |
@@ -88,18 +88,18 @@ Progress:
 
 | when (UTC) | address | name | status |
 |---|---|---|---|
-| 2026-12-19 02:50 | 0x14023e860 | Dispatch | verified |
-| 2026-12-19 02:50 | 0x14025f990 | CallVTableSlot9 | verified |
-| 2026-12-19 02:50 | 0x140274b70 | VFunc0 | verified |
-| 2026-12-19 02:50 | 0x140276230 | SetupCallbackAndInvoke3 | verified |
-| 2026-12-19 02:50 | 0x1402782e0 | SetupCallbackAndInvoke | verified |
-| 2026-12-19 02:50 | 0x140278310 | SetupCallbackAndInvoke2 | verified |
-| 2026-12-19 02:50 | 0x140280e20 | Destructor | verified |
-| 2026-12-19 02:50 | 0x14029d1b0 | Release | verified |
-| 2026-12-19 02:50 | 0x14029e9f0 | void | verified |
-| 2026-12-19 02:50 | 0x14029ea60 | void | verified |
-| 2026-12-19 02:50 | 0x1402d1b40 | CanActivate | verified |
-| 2026-12-19 02:50 | 0x1402d6940 | CallIndexedSlotForEach | verified |
-| 2026-12-19 02:50 | 0x1402e4440 | IsSelfOrChildVirtual | verified |
-| 2026-12-19 02:50 | 0x140312810 | DispatchPayload | verified |
-| 2026-12-19 02:19 | 0x1401ee350 | InvokeCallback | verified |
+| 2026-12-19 03:20 | 0x1402c62b0 | IsChildValid | verified |
+| 2026-12-19 03:20 | 0x1402c6530 | IsChildReady | verified |
+| 2026-12-19 03:20 | 0x1403c7fd0 | CheckMethodPositive | verified |
+| 2026-12-19 03:20 | 0x140324cd0 | UpdateObjectFlags | verified |
+| 2026-12-19 03:20 | 0x1406f6560 | EntityVtableOp | verified |
+| 2026-12-19 03:20 | 0x1406f6100 | EntityVtableHash | verified |
+| 2026-12-19 03:20 | 0x1407857e0 | Release | verified |
+| 2026-12-19 03:20 | 0x1407c1160 | Forward | verified |
+| 2026-12-19 03:20 | 0x14094b580 | IsOperational | verified |
+| 2026-12-19 03:20 | 0x1409083d0 | IsActive | verified |
+| 2026-12-19 03:20 | 0x140a19060 | ReadProviderValue | verified |
+| 2026-12-19 03:20 | 0x140c323b0 | MatchesKey | verified |
+| 2026-12-19 03:20 | 0x1409c8c10 | GetInnerValue | verified |
+| 2026-12-19 03:20 | 0x140986ea0 | DispatchEvent | verified |
+| 2026-12-19 03:20 | 0x140d70510 | ForwardOutBuffer | verified |
