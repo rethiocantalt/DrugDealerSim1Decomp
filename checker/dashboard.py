@@ -15,11 +15,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STATUSES = ["verified_semantic", "verified"]
+STATUS_LABELS = {"verified": "Byte-exact match", "verified_semantic": "Semantic verification"}
 COLORS = {"verified_semantic": "#2ea043", "verified": "#3fb950"}
 EXE_SHA256 = "304a6bcfa9d9cba5ac706618483eeb844fcef5a0fdfe76be91727c58f559ae17"
 
 def opt(argv, flag, default):
-    return argv[argv.index(flag) + 1] if flag in argv else default
+    try:
+        return argv[argv.index(flag) + 1]
+    except (ValueError, IndexError):
+        return default
 
 def fmt_ts(s):
     """ISO UTC -> human local time 'YYYY-MM-DD HH:MM' (24h), for the dashboard only."""
@@ -60,14 +64,8 @@ def canon_model(name):
     return name
 
 def canon_solver(name):
-    """Merge all contributor spelling variants into a single credited name."""
-    low = (name or "").strip().lower()
-    if not low:
-        return "Nuhhder"
-    # All contributor aliases resolve to the single human solver.
-    if low in ("nuhhder", "marius", "mouselol", "contributor", "mauselol"):
-        return "Nuhhder"
-    return name.title()
+    """Keep the credited name exactly as recorded - never merge people."""
+    return (name or "").strip() or "unassigned"
 
 def model_family(name):
     """Group models into families for the per-day bytes chart."""
@@ -100,7 +98,10 @@ FAMILY_ORDER = ["Muse Ember 1.1", "SubQ Savant", "Iceman Free", "DeepSeek", "Nem
 
 def main(argv):
     out = opt(argv, "--out", str(ROOT / "dashboard.html"))
-    text_bytes = int(opt(argv, "--text-bytes", "32113152"))
+    try:
+        text_bytes = int(opt(argv, "--text-bytes", "32113152"))
+    except ValueError:
+        text_bytes = 32113152
     inv_dir = Path(opt(argv, "--inventory-dir", os.environ.get("DDS_INVENTORY_DIR", r"C:\dds-root\dds-decomp")))
     fpath = ROOT / "tracker" / "functions.csv"
     flpath = ROOT / "tracker" / "failures.csv"
@@ -187,7 +188,96 @@ def main(argv):
                            f'<div class="lbl">{d}</div>'
                            f'<div class="count">{cnt_total}</div></div>')
 
+    # functions per day, same dates - a compact companion chart
+    count_max = max((sum(day_family_count[d].values()) for d in chart_dates), default=0)
+    count_bars = ""
+    for d in chart_dates:
+        cnt = sum(day_family_count[d].values())
+        h_px = (cnt / count_max * MAX_BAR_PX) if count_max else 0
+        count_bars += (f'<div class="barcol"><div class="segs" style="width:24px">'
+                       f'<div class="seg" title="{html.escape(d)}: {cnt} functions" '
+                       f'style="height:max({h_px:.1f}px,4px);background:linear-gradient(180deg,#22d3ee,#a855f7)"></div></div>'
+                       f'<div class="lbl">{d}</div><div class="count">{cnt}</div></div>')
+    count_max_ticks = (f'<div class="ytick">{count_max}</div><div class="ytick">{round(count_max*0.66)}</div>'
+                       f'<div class="ytick">{round(count_max*0.33)}</div><div class="ytick">0</div>')
+
     ver = {r["address"].lower() for r in verified}
+
+    # ---- per-model x verification tier -------------------------------------
+    model_stats = {}
+    for r in verified:
+        k = canon_model(r.get("model") or "unassigned")
+        st = model_stats.setdefault(k, {"n": 0, "b": 0, "be": 0, "sem": 0})
+        st["n"] += 1
+        st["b"] += r["_size"]
+        if (r.get("byte_match") or "").lower() == "yes":
+            st["be"] += 1
+        else:
+            st["sem"] += 1
+    total_vb = max(sum(v["b"] for v in model_stats.values()), 1)
+    model_tier_rows = "".join(
+        f'<tr><td><b>{html.escape(k)}</b></td><td class="num">{v["n"]:,}</td>'
+        f'<td class="num">{v["b"]:,}</td><td class="num">{v["be"]:,}</td>'
+        f'<td class="num">{v["sem"]:,}</td><td class="num">{pct_str(100.0*v["b"]/total_vb)}</td>'
+        f'<td>{bar(100.0*v["b"]/total_vb, "#38bdf8")}</td></tr>'
+        for k, v in sorted(model_stats.items(), key=lambda kv: (-kv[1]["b"], -kv[1]["n"])))
+
+    # ---- solved by class / unit ---------------------------------------------
+    grp_rows = ""
+    for dim, title in (("class", "Class"), ("unit", "Unit")):
+        agg3 = {}
+        for r in rows:
+            k = (r.get(dim) or "unassigned").strip() or "unassigned"
+            a3 = agg3.setdefault(k, {"n": 0, "b": 0, "be": 0, "sem": 0})
+            a3["n"] += 1
+            a3["b"] += r["_size"]
+            if (r.get("byte_match") or "").lower() == "yes":
+                a3["be"] += 1
+            else:
+                a3["sem"] += 1
+        for k, v in sorted(agg3.items(), key=lambda kv: (-kv[1]["n"], kv[0])):
+            grp_rows += (f'<tr><td>{title}</td><td><b>{html.escape(k)}</b></td>'
+                         f'<td class="num">{v["n"]:,}</td><td class="num">{v["b"]:,}</td>'
+                         f'<td class="num">{v["be"]:,}</td><td class="num">{v["sem"]:,}</td></tr>')
+
+    # ---- attempts ------------------------------------------------------------
+    att = [int(r.get("attempts") or 0) for r in rows if (r.get("attempts") or "").strip().isdigit()]
+    avg_att = sum(att) / len(att) if att else 0
+    stuck = sum(1 for a in att if a >= 3)
+
+    # ---- failure categories --------------------------------------------------
+    fb = Counter(f.get("category") or "unknown" for f in fails)
+    fail_cat_rows = "".join(
+        f'<tr><td><b>{html.escape(k)}</b></td><td class="num">{v:,}</td>'
+        f'<td class="num">{pct_str(100.0*v/max(len(fails),1))}</td>'
+        f'<td>{bar(100.0*v/max(len(fails),1), "#f87171")}</td></tr>'
+        for k, v in fb.most_common())
+
+    # ---- recent activity feed ------------------------------------------------
+    activity_rows = "".join(
+        f'<tr><td class="mono ts">{html.escape(fmt_ts(r.get("last_checked")))}</td>'
+        f'<td class="mono">{html.escape(r.get("address") or "")}</td>'
+        f'<td>{html.escape(r.get("name") or "")}</td>'
+        f'<td>{html.escape(r.get("model") or "")}</td>'
+        f'<td>{html.escape(r.get("solver") or "")}</td>'
+        f'<td>{"Byte-exact" if (r.get("byte_match") or "").lower()=="yes" else "Semantic"}</td>'
+        f'<td class="num">{r["_size"] or "–"}</td></tr>'
+        for r in sorted(rows, key=lambda r: (r.get("last_checked") or ""), reverse=True)[:15])
+
+    # ---- largest verified / largest remaining -------------------------------
+    biggest = sorted(verified, key=lambda r: -r["_size"])[:15]
+    big_rows = "".join(
+        f'<tr><td class="mono">{html.escape(r.get("address") or "")}</td>'
+        f'<td class="num">{r["_size"]:,}</td><td>{html.escape(r.get("name") or "")}</td>'
+        f'<td>{"Byte-exact" if (r.get("byte_match") or "").lower()=="yes" else "Semantic"}</td></tr>'
+        for r in biggest)
+    remaining_fns = sorted(((a, s, n) for a, s, n in allf if a not in ver), key=lambda x: -x[1])[:15]
+    rem_rows = "".join(
+        f'<tr><td class="mono">{html.escape(a)}</td><td class="num">{s:,}</td><td>{html.escape(n)}</td></tr>'
+        for a, s, n in remaining_fns)
+
+    # ---- standards debt ------------------------------------------------------
+    debt_notes = sum(1 for r in rows if "debt" in (r.get("notes") or "").lower())
 
     # ---- size bands from full inventory -------------------------------------
     size_bands = [(0, 16), (16, 32), (32, 64), (64, 128), (128, 256),
@@ -236,16 +326,18 @@ def main(argv):
 <tr><th>class</th><th class="num">functions</th><th class="num">bytes</th></tr>{scope_rows}</table></div>"""
 
     status_rows = "".join(
-        f'<tr><td><span class="dot" style="background:{COLORS[s]}"></span>{s}</td>'
-        f'<td class="num">{counts.get(s, 0)}</td><td>{bar(100.0*counts.get(s,0)/max(len(rows),1), COLORS[s])}</td></tr>'
+        f'<tr><td><span class="dot" style="background:{COLORS[s]}"></span>{STATUS_LABELS[s]}</td>'
+        f'<td class="num">{counts.get(s, 0):,}</td><td>{bar(100.0*counts.get(s,0)/max(len(rows),1), COLORS[s])}</td></tr>'
         for s in STATUSES)
+    status_rows += (f'<tr><td><b>All verified</b></td><td class="num"><b>{len(verified):,}</b></td>'
+                    f'<td>{bar(100.0*len(verified)/max(len(rows),1), "#22d3ee")}</td></tr>')
 
-    status_options = "".join(f'<option value="{s}">{s}</option>' for s in STATUSES)
+    status_options = "".join(f'<option value="{s}">{STATUS_LABELS[s]}</option>' for s in STATUSES)
 
     fn_rows = "".join(
         f'<tr data-search="{html.escape((r["address"] + " " + r.get("name","") + " " + r.get("status","") + " " + r.get("class","") + " " + r.get("provenance","")).lower(), quote=True)}" data-status="{html.escape(r.get("status","")).lower()}">'
-        f'<td class="mono ts"><a href="https://github.com/rethiocantalt/DrugDealerSim1Decomp/blob/main/src/practice/{r["address"][2:]}_{html.escape(r.get("name","")).replace(" ","")}.cpp" target="_blank" title="view source on GitHub">{html.escape(r["address"])}</a><button class="copy-btn" onclick="copyAddr(\'{html.escape(r["address"])}\')" title="copy address">📋</button></td>'
-        f'<td><span class="dot" style="background:{COLORS.get(r["status"], "#888")}"></span>{html.escape(r["status"])}</td>'
+        f'<td class="mono ts"><a href="https://github.com/rethiocantalt/DrugDealerSim1Decomp/blob/main/src/practice/{html.escape(r["address"][2:])}_{html.escape(r.get("name","").replace(" ", ""))}.cpp" target="_blank" title="view source on GitHub">{html.escape(r["address"])}</a><button class="copy-btn" onclick="copyAddr(\'{html.escape(r["address"])}\')" title="copy address">📋</button></td>'
+        f'<td><span class="badge" style="border-color:{COLORS.get(r["status"], "#888")};color:{COLORS.get(r["status"], "#888")}">{STATUS_LABELS.get(r["status"], r["status"])}</span></td>'
         f'<td class="num">{r["_size"] or "–"}</td><td class="mono">{html.escape(r["name"])}</td>'
         f'<td>{html.escape(r.get("class") or "–")}</td><td class="mono">{html.escape(r.get("provenance") or "")}</td>'
         f'<td title="{"byte-exact match" if (r.get("byte_match") or "").lower()=="yes" else "semantic/reasoned verification (byte_match=no)"}">'
@@ -400,6 +492,7 @@ def main(argv):
   var flFiltered = flRows;
 
   function applyFl(){
+    flFiltered = Array.from(document.querySelectorAll('#failTable tbody tr'));
     flCurrentPage = 1;
     renderFl();
   }
@@ -457,7 +550,44 @@ def main(argv):
   }
 
   function showSemantic(text){
-    alert(text);
+    var panel = document.getElementById('evidencePanel');
+    var pre = document.getElementById('evidenceText');
+    if (!panel || !pre) return;
+    pre.textContent = text || '(no evidence recorded)';
+    panel.classList.add('open');
+  }
+
+  function closeEvidence(){
+    var panel = document.getElementById('evidencePanel');
+    if (panel) panel.classList.remove('open');
+  }
+
+  // ---- Click-to-sort for the data tables ----
+  function makeSortable(tableId, afterSort){
+    var table = document.getElementById(tableId);
+    if (!table) return;
+    var ths = Array.from(table.querySelectorAll('thead th'));
+    ths.forEach(function(th, idx){
+      th.classList.add('sortable');
+      var dir = 1;
+      th.addEventListener('click', function(){
+        ths.forEach(function(o){ o.classList.remove('sorted-asc','sorted-desc'); });
+        dir = -dir;
+        th.classList.add(dir === 1 ? 'sorted-asc' : 'sorted-desc');
+        var tbody = table.querySelector('tbody');
+        var rows = Array.from(tbody.querySelectorAll('tr'));
+        rows.sort(function(a, b){
+          var x = (a.children[idx] || {}).textContent || '';
+          var y = (b.children[idx] || {}).textContent || '';
+          var nx = parseFloat(x.replace(/[^0-9.\\-]/g, ''));
+          var ny = parseFloat(y.replace(/[^0-9.\\-]/g, ''));
+          var cmp = (!isNaN(nx) && !isNaN(ny)) ? nx - ny : x.localeCompare(y);
+          return dir * cmp;
+        });
+        rows.forEach(function(r){ tbody.appendChild(r); });
+        if (afterSort) afterSort();
+      });
+    });
   }
 
   // ---- Export functions ----
@@ -521,8 +651,11 @@ def main(argv):
   window.applyFn = applyFn;
   window.showChartTip = showChartTip;
   window.showSemantic = showSemantic;
+  window.closeEvidence = closeEvidence;
   window.exportCSV = exportCSV;
   window.exportJSON = exportJSON;
+  makeSortable('fnTable', applyFn);
+  makeSortable('failTable', applyFl);
 })();
 </script>"""
 
@@ -575,7 +708,7 @@ tr:last-child td{{border-bottom:none}}
 .leg{{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text)}}
 .leg::before{{content:"";display:inline-block;width:16px;height:16px;border-radius:4px}}
 .chartaxis{{display:flex;align-items:flex-end;gap:8px}}
-.yax{{display:flex;flex-direction:column;gap:3px;padding-right:8px}}
+.yax{{display:flex;flex-direction:column;justify-content:space-between;height:180px;padding-right:8px}}
 .ytick{{font-size:11px;color:var(--muted);text-align:right;min-width:44px}}
 .chartbars{{display:flex;gap:6px;align-items:flex-end}}
 .barcol{{display:flex;flex-direction:column;align-items:center}}
@@ -589,6 +722,17 @@ tr:last-child td{{border-bottom:none}}
 .tag-semantic{{background:rgba(34,211,238,.15);color:var(--accent);border:1px solid rgba(34,211,238,.35)}}
 .copy-btn{{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:2px 8px;font-size:11px;cursor:pointer;outline:none}}
 .copy-btn:hover{{border-color:var(--accent)}}
+.badge{{display:inline-block;padding:2px 10px;border:1px solid;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}}
+th.sortable{{cursor:pointer;user-select:none}}
+th.sortable:hover{{color:var(--accent)}}
+th.sortable::after{{content:" ⇅";opacity:.4}}
+th.sorted-asc::after{{content:" ↑";opacity:1}}
+th.sorted-desc::after{{content:" ↓";opacity:1}}
+.evidence-panel{{position:fixed;top:0;right:0;bottom:0;width:min(460px,92vw);background:var(--panel2);border-left:2px solid var(--accent);transform:translateX(102%);transition:transform .2s;z-index:9998;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(0,0,0,.5)}}
+.evidence-panel.open{{transform:none}}
+.ep-head{{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}}
+.ep-head button{{background:none;border:none;color:var(--text);font-size:20px;cursor:pointer}}
+#evidenceText{{margin:0;padding:18px;overflow:auto;white-space:pre-wrap;overflow-wrap:break-word;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.6;flex:1}}
 .tooltip{{position:fixed;background:#161b22;border:2px solid var(--accent);color:var(--text);padding:10px 14px;border-radius:8px;font-size:12px;font-weight:600;pointer-events:none;z-index:9999;box-shadow:0 8px 24px rgba(34,211,238,.4),0 0 0 1px rgba(34,211,238,.2);opacity:0;transition:opacity .2s,transform .2s;transform:translateY(4px);white-space:nowrap;max-width:280px}}
 .tooltip.show{{opacity:1;transform:translateY(0)}}
 </style></head><body>
@@ -597,19 +741,20 @@ tr:last-child td{{border-bottom:none}}
   <div class="subtitle" style="margin-top:6px">target exe sha256: <span class="mono" title="{html.escape(EXE_SHA256)}">{EXE_SHA256[:16]}…</span></div>
 </div>
 <h1>Drug Dealer Simulator 1 · decompilation progress</h1>
-<div class="hero"><div class="muted small">verified code bytes vs total .text bytes</div>{bar(pct, '#3fb950')}
+<div class="hero"><div class="muted small">verified code bytes vs total .text bytes <span title="sizes from tracker/functions.csv">(tracker sizes)</span></div>{bar(pct, '#3fb950')}
   <div class="muted small" style="margin-top:6px">{verified_bytes:,} / {text_bytes:,} bytes verified ({pct_str(pct)}) · {remaining:,} bytes left</div>
-  <div class="muted small" style="margin-top:10px">scope-aware (engine-cited functions excluded): {pct_str(scoped_pct)} of {scoped_b:,} bytes · {scoped_b - agg['matched']['b']:,} bytes left</div>{bar(scoped_pct, '#58a6ff')}</div>
+  <div class="muted small" style="margin-top:10px">scope-aware - engine-cited functions excluded <span title="sizes from the full function inventory">(inventory sizes)</span>: {pct_str(scoped_pct)} of {scoped_b:,} bytes · {scoped_b - agg['matched']['b']:,} bytes left</div>{bar(scoped_pct, '#58a6ff')}</div>
 <div class="cards">
- <div class="card"><div class="big">{len(rows)}</div><div class="lbl">functions tracked</div></div>
- <div class="card"><div class="big">{len(byte_verified)}</div><div class="lbl">byte-verified</div></div>
- <div class="card"><div class="big">{len(sem_verified)}</div><div class="lbl">semantic-verified</div></div>
- <div class="card"><div class="big">{bm}</div><div class="lbl">byte-matched (bonus)</div></div>
- <div class="card"><div class="big">{tracked_bytes:,}</div><div class="lbl">total bytes under work</div></div>
+ <div class="card"><div class="big">{len(verified):,}</div><div class="lbl">verified functions</div></div>
+ <div class="card"><div class="big">{len(byte_verified):,}</div><div class="lbl">byte-exact matches</div></div>
+ <div class="card"><div class="big">{len(sem_verified):,}</div><div class="lbl">semantic verifications</div></div>
+ <div class="card"><div class="big">{verified_bytes:,}</div><div class="lbl">verified bytes</div></div>
  <div class="card"><div class="big">{remaining:,}</div><div class="lbl">bytes left</div></div>
- <div class="card"><div class="big">{debt}</div><div class="lbl">unnamed FUN_ functions</div></div>
- <div class="card"><div class="big">{len(fails)}</div><div class="lbl">failures logged</div></div>
+ <div class="card"><div class="big">{debt:,}</div><div class="lbl">unnamed functions (FUN_)</div></div>
+ <div class="card"><div class="big">{len(fails):,}</div><div class="lbl">failures logged</div></div>
+ <div class="card"><div class="big">{today_count:,}</div><div class="lbl">checked today (UTC)</div></div>
 </div>
+<div class="muted small" style="margin-top:10px">Standards debt: {debt:,} unnamed functions (FUN_ placeholders) · {debt_notes:,} tracker rows whose notes mention debt.</div>
 <div class="toolbar" style="margin-top:12px">
   <button class="copy-btn" onclick="exportCSV('functions')" style="background:var(--accent);color:#000">📥 Export Functions CSV</button>
   <button class="copy-btn" onclick="exportCSV('failures')" style="background:var(--accent2);color:#fff">📥 Export Failures CSV</button>
@@ -619,6 +764,12 @@ tr:last-child td{{border-bottom:none}}
 <h2>Progress by function size</h2>
 <div class="tablewrap"><table>
 <tr><th>size band (bytes)</th><th class="num">total functions</th><th class="num">solved</th><th class="num">byte-exact</th><th class="num">total bytes</th><th class="num">solved bytes</th><th class="num">% finished</th><th class="num">% byte-exact</th><th>share solved</th></tr>{band_rows or '<tr><td colspan="9" class="muted">no function inventory yet</td></tr>'}</table></div>
+<h2>Largest verified functions</h2>
+<div class="tablewrap"><table>
+<tr><th>address</th><th class="num">size</th><th>name</th><th>tier</th></tr>{big_rows or '<tr><td colspan="4" class="muted">none yet</td></tr>'}</table></div>
+<h2>Largest remaining functions</h2>
+<div class="tablewrap"><table>
+<tr><th>address</th><th class="num">size</th><th>name</th></tr>{rem_rows or '<tr><td colspan="3" class="muted">function inventory not available</td></tr>'}</table></div>
 <h2>Sources · models, functions, bytes</h2>
 <div class="tablewrap"><table>
 <tr><th>source</th><th class="num">functions</th><th class="num">bytes</th><th class="num">byte-exact</th><th class="num">semantic</th><th>models used</th></tr>{src_rows}</table></div>
@@ -638,14 +789,31 @@ tr:last-child td{{border-bottom:none}}
   </div>
 </div>
 <div class="muted small" style="margin-top:4px">bytes verified per day · stacked by model family · number under each bar = functions solved that day</div>
+<h2>Functions per day</h2>
+<div class="chartwrap">
+  <div class="chartaxis">
+    <div class="yax">{count_max_ticks}</div>
+    <div class="chartbars">{count_bars}</div>
+  </div>
+</div>
+<div class="muted small" style="margin-top:4px">functions verified per day · hover a bar for the date and count</div>
 <h2>Leaderboard · contributors</h2><div class="tablewrap"><table>
 <tr><th class="num">#</th><th>contributor</th><th class="num">functions</th><th class="num">bytes</th><th class="num">share</th><th>share bar</th></tr>{leaderboard("solver")}</table></div>
 <h2>Leaderboard · models</h2><div class="tablewrap"><table>
 <tr><th class="num">#</th><th>model</th><th class="num">functions</th><th class="num">bytes</th><th class="num">share</th><th>share bar</th></tr>{leaderboard("model")}</table></div>
+<h2>Models · verification tiers</h2>
+<div class="tablewrap"><table>
+<tr><th>model</th><th class="num">functions</th><th class="num">bytes</th><th class="num">byte-exact</th><th class="num">semantic</th><th class="num">share of bytes</th><th>share bar</th></tr>{model_tier_rows or '<tr><td colspan="7" class="muted">none yet</td></tr>'}</table></div>
+<h2>Solved functions · by class and unit</h2>
+<div class="tablewrap"><table>
+<tr><th>grouping</th><th>value</th><th class="num">functions</th><th class="num">bytes</th><th class="num">byte-exact</th><th class="num">semantic</th></tr>{grp_rows or '<tr><td colspan="6" class="muted">none yet</td></tr>'}</table></div>
 <h2>Status board</h2><table>
-<tr><th>status</th><th class="num">functions</th><th>share of {len(rows)} tracked</th></tr>{status_rows}</table>
-<h2>Functions · {today_count} matched today (UTC)</h2>
-<div class="muted small">✅ byte-exact match · ◐ semantic / reasoned verification (byte_match=no)</div>
+<tr><th>verification tier</th><th class="num">functions</th><th>share of {len(rows)} functions tracked</th></tr>{status_rows}</table>
+<h2>Recent activity</h2>
+<div class="tablewrap"><table>
+<tr><th>when (local)</th><th>address</th><th>name</th><th>model</th><th>solver</th><th>tier</th><th class="num">size</th></tr>{activity_rows or '<tr><td colspan="7" class="muted">no activity yet</td></tr>'}</table></div>
+<h2>Functions · {today_count} checked today (UTC)</h2>
+<div class="muted small">✅ byte-exact match · ◐ semantic / reasoned verification</div>
 <div class="toolbar">
   <input type="text" id="fnSearch" placeholder="Search address / name / status / provenance…">
   <select id="fnStatus" onchange="applyFn()">
@@ -654,7 +822,7 @@ tr:last-child td{{border-bottom:none}}
   <span class="muted small" id="fnCount">{len(rows)} rows</span>
 </div>
 <div class="tablewrap"><table id="fnTable">
-<thead><tr><th>address</th><th>status</th><th class="num">size</th><th>name</th><th>class</th><th>provenance</th><th>match</th><th>timestamp (UTC)</th><th>semantic evidence</th></tr></thead>
+<thead><tr><th>address</th><th>status</th><th class="num">size</th><th>name</th><th>class</th><th>provenance</th><th>match</th><th>timestamp (local)</th><th>semantic evidence</th></tr></thead>
 <tbody>{fn_rows or '<tr><td colspan="9" class="muted">none yet</td></tr>'}</tbody></table></div>
 <div class="pagination">
   <button id="fnPrev">‹ prev</button>
@@ -665,7 +833,7 @@ tr:last-child td{{border-bottom:none}}
   </span>
 </div>
 <h2>Recent failures {('· ' + ', '.join(f'{k}: {v}' for k, v in fc.most_common())) if fc else ''}</h2>
-<div class="tablewrap"><table id="failTable"><thead><tr><th>when (UTC)</th><th>address</th><th>name</th><th>category</th><th>first diff</th><th>suspected cause</th></tr></thead><tbody>{fail_rows}</tbody></table></div>
+<div class="tablewrap"><table id="failTable"><thead><tr><th>when (local)</th><th>address</th><th>name</th><th>category</th><th>first diff</th><th>suspected cause</th></tr></thead><tbody>{fail_rows}</tbody></table></div>
 <div class="pagination">
   <button id="flPrev">‹ prev</button>
   <span id="flPageInfo" class="muted small"></span>
@@ -674,6 +842,11 @@ tr:last-child td{{border-bottom:none}}
     <select id="flPageSize"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="all">all</option></select>
   </span>
 </div>
+<h2>Failure categories</h2>
+<div class="tablewrap"><table>
+<tr><th>category</th><th class="num">logged</th><th class="num">share</th><th>share bar</th></tr>{fail_cat_rows or '<tr><td colspan="4" class="muted">no failures logged</td></tr>'}</table></div>
+<div class="muted small">attempts recorded in the tracker: average {avg_att:.1f} per function · {stuck:,} functions with 3 or more attempts</div>
+<div id="evidencePanel" class="evidence-panel"><div class="ep-head"><b>Semantic evidence</b><button onclick="closeEvidence()" title="close">×</button></div><pre id="evidenceText"></pre></div>
 {js_block}
 </body></html>"""
     Path(out).write_text(page, encoding="utf-8")
