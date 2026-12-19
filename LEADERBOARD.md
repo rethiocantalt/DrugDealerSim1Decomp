@@ -3,7 +3,7 @@
 This is the **only ranking** in the project - there are no tiers or restrictions.
 It is regenerated automatically on every push to `main` by the `leaderboard`
 GitHub Action (`checker/leaderboard.py`), from `tracker/functions.csv`.
-Last tracker update: **2026-12-19 02:19** (UTC).
+Last tracker update: **2026-12-19 02:50** (UTC).
 
 | Column | Meaning |
 |---|---|
@@ -20,14 +20,14 @@ this automatically. Uncredited rows show as `unassigned`.
 
 ## Overall
 
-- **4,402** functions verified - **99,000** of 32,113,152 `.text` bytes (**0.308 %**)
-- 1,454 byte-exact matches, 2,948 semantic-verified
+- **4,416** functions verified - **99,638** of 32,113,152 `.text` bytes (**0.310 %**)
+- 1,468 byte-exact matches, 2,948 semantic-verified
 - 917 logged failures (see `tracker/failures.csv`)
 
 Progress:
 
 ```
------------------------- 0.308%
+------------------------ 0.310%
 ```
 
 ## Contributors
@@ -35,16 +35,16 @@ Progress:
 | # | solver | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Nuhhder | 4389 | 98,446 | 1445 | 2944 |
-| 2 | mauselol | 13 | 554 | 9 | 4 |
+| 2 | mauselol | 27 | 1,192 | 23 | 4 |
 
 ## Models
 
 | # | model | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Muse Ember 1.1 | 1894 | 47,350 | 628 | 1266 |
-| 2 | SubQ Savant 1.4 | 1356 | 21,329 | 508 | 848 |
-| 3 | Nemotron 3.5 Super VL | 577 | 16,365 | 95 | 482 |
-| 4 | Nemotron 3.5 | 216 | 6,227 | 27 | 189 |
+| 2 | SubQ Savant 1.4 | 1364 | 21,725 | 516 | 848 |
+| 3 | Nemotron 3.5 Super VL | 578 | 16,382 | 96 | 482 |
+| 4 | Nemotron 3.5 | 221 | 6,452 | 32 | 189 |
 | 5 | Iceman Free | 298 | 5,350 | 153 | 145 |
 | 6 | DeepSeek V4.1 Flash | 53 | 2,137 | 43 | 10 |
 | 7 | Inkling 2 Mini | 7 | 212 | 0 | 7 |
@@ -55,8 +55,8 @@ Progress:
 | size band (bytes) | verified functions | verified bytes |
 |---|---|---|
 | 0-15 | 1342 | 14,062 |
-| 16-31 | 2475 | 59,889 |
-| 32-63 | 509 | 17,081 |
+| 16-31 | 2476 | 59,906 |
+| 32-63 | 522 | 17,702 |
 | 64-127 | 67 | 6,698 |
 | 128-255 | 9 | 1,270 |
 | 256-511 | 0 | 0 |
@@ -88,18 +88,18 @@ Progress:
 
 | when (UTC) | address | name | status |
 |---|---|---|---|
+| 2026-12-19 02:50 | 0x14023e860 | Dispatch | verified |
+| 2026-12-19 02:50 | 0x14025f990 | CallVTableSlot9 | verified |
+| 2026-12-19 02:50 | 0x140274b70 | VFunc0 | verified |
+| 2026-12-19 02:50 | 0x140276230 | SetupCallbackAndInvoke3 | verified |
+| 2026-12-19 02:50 | 0x1402782e0 | SetupCallbackAndInvoke | verified |
+| 2026-12-19 02:50 | 0x140278310 | SetupCallbackAndInvoke2 | verified |
+| 2026-12-19 02:50 | 0x140280e20 | Destructor | verified |
+| 2026-12-19 02:50 | 0x14029d1b0 | Release | verified |
+| 2026-12-19 02:50 | 0x14029e9f0 | void | verified |
+| 2026-12-19 02:50 | 0x14029ea60 | void | verified |
+| 2026-12-19 02:50 | 0x1402d1b40 | CanActivate | verified |
+| 2026-12-19 02:50 | 0x1402d6940 | CallIndexedSlotForEach | verified |
+| 2026-12-19 02:50 | 0x1402e4440 | IsSelfOrChildVirtual | verified |
+| 2026-12-19 02:50 | 0x140312810 | DispatchPayload | verified |
 | 2026-12-19 02:19 | 0x1401ee350 | InvokeCallback | verified |
-| 2026-12-19 02:19 | 0x140239fd0 | EnsureField100 | verified |
-| 2026-12-19 02:19 | 0x14023b080 | ReleaseObject | verified |
-| 2026-12-19 02:19 | 0x14023f380 | EnsureField100Forced | verified |
-| 2026-12-19 02:19 | 0x14026fc90 | Classify | verified |
-| 2026-12-19 02:19 | 0x140271520 | FoldValue | verified |
-| 2026-12-19 02:19 | 0x1402bfde0 | CallSlot4WithOutParam | verified |
-| 2026-12-19 02:19 | 0x1402c2b70 | CallSlot3AddField28 | verified |
-| 2026-12-19 02:19 | 0x1402c6220 | CheckSlot10NonNull | verified |
-| 2026-12-19 02:12 | 0x1402bc920 | ForwardSecondArgument | verified_semantic |
-| 2026-12-19 02:12 | 0x1406f6470 | ForwardFourthArgument | verified_semantic |
-| 2026-12-19 02:12 | 0x1415a6120 | ForwardPayload | verified_semantic |
-| 2026-12-19 02:12 | 0x14040c030 | ForwardToHandler | verified_semantic |
-| 2026-12-18 17:36 | 0x1404a7b60 | RegisterCalcSegmentDistanceToLeader | verified_semantic |
-| 2026-12-18 17:36 | 0x1404a7b90 | RegisterGetNextSingletonData | verified_semantic |
