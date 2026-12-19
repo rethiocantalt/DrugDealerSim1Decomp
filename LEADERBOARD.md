@@ -3,7 +3,7 @@
 This is the **only ranking** in the project - there are no tiers or restrictions.
 It is regenerated automatically on every push to `main` by the `leaderboard`
 GitHub Action (`checker/leaderboard.py`), from `tracker/functions.csv`.
-Last tracker update: **2026-12-19 05:17** (UTC).
+Last tracker update: **2026-12-19 05:47** (UTC).
 
 | Column | Meaning |
 |---|---|
@@ -20,14 +20,14 @@ this automatically. Uncredited rows show as `unassigned`.
 
 ## Overall
 
-- **4,495** functions verified - **102,661** of 32,113,152 `.text` bytes (**0.320 %**)
-- 1,547 byte-exact matches, 2,948 semantic-verified
+- **4,500** functions verified - **102,982** of 32,113,152 `.text` bytes (**0.321 %**)
+- 1,552 byte-exact matches, 2,948 semantic-verified
 - 917 logged failures (see `tracker/failures.csv`)
 
 Progress:
 
 ```
------------------------- 0.320%
+------------------------ 0.321%
 ```
 
 ## Contributors
@@ -35,16 +35,16 @@ Progress:
 | # | solver | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Nuhhder | 4389 | 98,446 | 1445 | 2944 |
-| 2 | mauselol | 106 | 4,215 | 102 | 4 |
+| 2 | mauselol | 111 | 4,536 | 107 | 4 |
 
 ## Models
 
 | # | model | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Muse Ember 1.1 | 1894 | 47,350 | 628 | 1266 |
-| 2 | SubQ Savant 1.4 | 1416 | 23,751 | 568 | 848 |
+| 2 | SubQ Savant 1.4 | 1418 | 23,901 | 570 | 848 |
 | 3 | Nemotron 3.5 Super VL | 585 | 16,650 | 103 | 482 |
-| 4 | Nemotron 3.5 | 230 | 6,783 | 41 | 189 |
+| 4 | Nemotron 3.5 | 233 | 6,954 | 44 | 189 |
 | 5 | Iceman Free | 298 | 5,350 | 153 | 145 |
 | 6 | DeepSeek V4.1 Flash | 53 | 2,137 | 43 | 10 |
 | 7 | Qwen 4 35B A3B | 7 | 257 | 7 | 0 |
@@ -58,8 +58,8 @@ Progress:
 |---|---|---|
 | 0-15 | 1342 | 14,062 |
 | 16-31 | 2476 | 59,906 |
-| 32-63 | 599 | 20,565 |
-| 64-127 | 69 | 6,858 |
+| 32-63 | 601 | 20,663 |
+| 64-127 | 72 | 7,081 |
 | 128-255 | 9 | 1,270 |
 | 256-511 | 0 | 0 |
 | 512-1023 | 0 | 0 |
@@ -90,6 +90,11 @@ Progress:
 
 | when (UTC) | address | name | status |
 |---|---|---|---|
+| 2026-12-19 05:47 | 0x1402beb30 | Run | verified |
+| 2026-12-19 05:47 | 0x1402be080 | Run | verified |
+| 2026-12-19 05:47 | 0x140273a40 | DispatchAndRelease | verified |
+| 2026-12-19 05:47 | 0x140312ea0 | CopyDataAndCallV269 | verified |
+| 2026-12-19 05:47 | 0x14032a910 | CheckFlagsAndCallV147 | verified |
 | 2026-12-19 05:17 | 0x1418ee710 | Dispatch | verified |
 | 2026-12-19 05:17 | 0x1419112b0 | Clear | verified |
 | 2026-12-19 05:17 | 0x141d783d0 | RefreshResult | verified |
@@ -100,8 +105,3 @@ Progress:
 | 2026-12-19 04:48 | 0x141593210 | Clear | verified |
 | 2026-12-19 04:48 | 0x141716f50 | ClearBusySetReady | verified |
 | 2026-12-19 04:48 | 0x1419f3650 | CallGuarded | verified |
-| 2026-12-19 04:48 | 0x141b26df0 | ForwardByte | verified |
-| 2026-12-19 04:48 | 0x141b78860 | ReadResult | verified |
-| 2026-12-19 04:48 | 0x141b788a0 | ReadResult | verified |
-| 2026-12-19 04:48 | 0x1419e2180 | ForwardSlot163 | verified |
-| 2026-12-19 04:48 | 0x1419ca700 | SetFlagIfChecked | verified |
