@@ -3,7 +3,7 @@
 This is the **only ranking** in the project - there are no tiers or restrictions.
 It is regenerated automatically on every push to `main` by the `leaderboard`
 GitHub Action (`checker/leaderboard.py`), from `tracker/functions.csv`.
-Last tracker update: **2026-12-19 10:46** (UTC).
+Last tracker update: **2026-12-19 11:16** (UTC).
 
 | Column | Meaning |
 |---|---|
@@ -20,14 +20,14 @@ this automatically. Uncredited rows show as `unassigned`.
 
 ## Overall
 
-- **4,520** functions verified - **104,139** of 32,113,152 `.text` bytes (**0.324 %**)
-- 1,572 byte-exact matches, 2,948 semantic-verified
+- **4,522** functions verified - **104,245** of 32,113,152 `.text` bytes (**0.325 %**)
+- 1,574 byte-exact matches, 2,948 semantic-verified
 - 917 logged failures (see `tracker/failures.csv`)
 
 Progress:
 
 ```
------------------------- 0.324%
+------------------------ 0.325%
 ```
 
 ## Contributors
@@ -35,7 +35,7 @@ Progress:
 | # | solver | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Nuhhder | 4389 | 98,446 | 1445 | 2944 |
-| 2 | mauselol | 131 | 5,693 | 127 | 4 |
+| 2 | mauselol | 133 | 5,799 | 129 | 4 |
 
 ## Models
 
@@ -44,7 +44,7 @@ Progress:
 | 1 | Muse Ember 1.1 | 1894 | 47,350 | 628 | 1266 |
 | 2 | SubQ Savant 1.4 | 1427 | 24,417 | 579 | 848 |
 | 3 | Nemotron 3.5 Super VL | 585 | 16,650 | 103 | 482 |
-| 4 | Nemotron 3.5 | 238 | 7,243 | 49 | 189 |
+| 4 | Nemotron 3.5 | 240 | 7,349 | 51 | 189 |
 | 5 | Iceman Free | 298 | 5,350 | 153 | 145 |
 | 6 | DeepSeek V4.1 Flash | 53 | 2,137 | 43 | 10 |
 | 7 | Qwen 4 35B A3B | 12 | 543 | 12 | 0 |
@@ -58,7 +58,7 @@ Progress:
 |---|---|---|
 | 0-15 | 1342 | 14,062 |
 | 16-31 | 2476 | 59,906 |
-| 32-63 | 614 | 21,309 |
+| 32-63 | 616 | 21,415 |
 | 64-127 | 79 | 7,592 |
 | 128-255 | 9 | 1,270 |
 | 256-511 | 0 | 0 |
@@ -90,6 +90,8 @@ Progress:
 
 | when (UTC) | address | name | status |
 |---|---|---|---|
+| 2026-12-19 11:16 | 0x1405eca90 | InitializeOutputAndCallVirtual | verified |
+| 2026-12-19 11:16 | 0x1405ad280 | CheckFlagAndCallVirtual | verified |
 | 2026-12-19 10:46 | 0x1404337c0 | InvokeSlot131AndZero | verified |
 | 2026-12-19 10:46 | 0x1404fdcb0 | ProcessChain | verified |
 | 2026-12-19 10:16 | 0x1404d6f50 | StoreOnTrue | verified |
@@ -103,5 +105,3 @@ Progress:
 | 2026-12-19 08:46 | 0x140454f10 | Process | verified |
 | 2026-12-19 08:46 | 0x140458f70 | AspectRatio | verified |
 | 2026-12-19 08:16 | 0x1402d2d50 | ClearSlot | verified |
-| 2026-12-19 08:16 | 0x1403febb0 | CleanupCallback | verified |
-| 2026-12-19 08:16 | 0x1403ebb10 | CopyFieldsViaXmm | verified |
