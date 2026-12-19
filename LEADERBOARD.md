@@ -3,7 +3,7 @@
 This is the **only ranking** in the project - there are no tiers or restrictions.
 It is regenerated automatically on every push to `main` by the `leaderboard`
 GitHub Action (`checker/leaderboard.py`), from `tracker/functions.csv`.
-Last tracker update: **2026-12-19 09:46** (UTC).
+Last tracker update: **2026-12-19 10:16** (UTC).
 
 | Column | Meaning |
 |---|---|
@@ -20,14 +20,14 @@ this automatically. Uncredited rows show as `unassigned`.
 
 ## Overall
 
-- **4,515** functions verified - **103,878** of 32,113,152 `.text` bytes (**0.323 %**)
-- 1,567 byte-exact matches, 2,948 semantic-verified
+- **4,518** functions verified - **104,050** of 32,113,152 `.text` bytes (**0.324 %**)
+- 1,570 byte-exact matches, 2,948 semantic-verified
 - 917 logged failures (see `tracker/failures.csv`)
 
 Progress:
 
 ```
------------------------- 0.323%
+------------------------ 0.324%
 ```
 
 ## Contributors
@@ -35,7 +35,7 @@ Progress:
 | # | solver | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Nuhhder | 4389 | 98,446 | 1445 | 2944 |
-| 2 | mauselol | 126 | 5,432 | 122 | 4 |
+| 2 | mauselol | 129 | 5,604 | 125 | 4 |
 
 ## Models
 
@@ -44,10 +44,10 @@ Progress:
 | 1 | Muse Ember 1.1 | 1894 | 47,350 | 628 | 1266 |
 | 2 | SubQ Savant 1.4 | 1427 | 24,417 | 579 | 848 |
 | 3 | Nemotron 3.5 Super VL | 585 | 16,650 | 103 | 482 |
-| 4 | Nemotron 3.5 | 237 | 7,192 | 48 | 189 |
+| 4 | Nemotron 3.5 | 238 | 7,243 | 49 | 189 |
 | 5 | Iceman Free | 298 | 5,350 | 153 | 145 |
 | 6 | DeepSeek V4.1 Flash | 53 | 2,137 | 43 | 10 |
-| 7 | Qwen 4 35B A3B | 8 | 333 | 8 | 0 |
+| 7 | Qwen 4 35B A3B | 10 | 454 | 10 | 0 |
 | 8 | Inkling 2 Mini | 7 | 212 | 0 | 7 |
 | 9 | GLM-5.3-Flash | 5 | 207 | 5 | 0 |
 | 10 | fallout4-decompiler (LM Studio) | 1 | 30 | 0 | 1 |
@@ -58,7 +58,7 @@ Progress:
 |---|---|---|
 | 0-15 | 1342 | 14,062 |
 | 16-31 | 2476 | 59,906 |
-| 32-63 | 609 | 21,048 |
+| 32-63 | 612 | 21,220 |
 | 64-127 | 79 | 7,592 |
 | 128-255 | 9 | 1,270 |
 | 256-511 | 0 | 0 |
@@ -90,6 +90,9 @@ Progress:
 
 | when (UTC) | address | name | status |
 |---|---|---|---|
+| 2026-12-19 10:16 | 0x1404d6f50 | StoreOnTrue | verified |
+| 2026-12-19 10:16 | 0x1404e4dc0 | DispatchWithContext | verified |
+| 2026-12-19 10:16 | 0x1404e5850 | DispatchWithFlag | verified |
 | 2026-12-19 09:46 | 0x14049f1b0 | ResetEntry | verified |
 | 2026-12-19 09:46 | 0x1404cb1a0 | Detach | verified |
 | 2026-12-19 09:46 | 0x1404c9650 | Release | verified |
@@ -102,6 +105,3 @@ Progress:
 | 2026-12-19 08:16 | 0x1403ebb10 | CopyFieldsViaXmm | verified |
 | 2026-12-19 07:16 | 0x1403d98a0 | CleanupManagedObject | verified |
 | 2026-12-19 06:46 | 0x14029d160 | Validate | verified |
-| 2026-12-19 06:46 | 0x14038fcc0 | Forward | verified |
-| 2026-12-19 06:17 | 0x1402cd8f0 | ProcessAll | verified |
-| 2026-12-19 06:17 | 0x140332510 | AdjustCounterAndCallV270 | verified |
