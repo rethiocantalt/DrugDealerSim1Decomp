@@ -3,7 +3,7 @@
 This is the **only ranking** in the project - there are no tiers or restrictions.
 It is regenerated automatically on every push to `main` by the `leaderboard`
 GitHub Action (`checker/leaderboard.py`), from `tracker/functions.csv`.
-Last tracker update: **2026-12-19 05:47** (UTC).
+Last tracker update: **2026-12-19 06:17** (UTC).
 
 | Column | Meaning |
 |---|---|
@@ -20,8 +20,8 @@ this automatically. Uncredited rows show as `unassigned`.
 
 ## Overall
 
-- **4,500** functions verified - **102,982** of 32,113,152 `.text` bytes (**0.321 %**)
-- 1,552 byte-exact matches, 2,948 semantic-verified
+- **4,502** functions verified - **103,079** of 32,113,152 `.text` bytes (**0.321 %**)
+- 1,554 byte-exact matches, 2,948 semantic-verified
 - 917 logged failures (see `tracker/failures.csv`)
 
 Progress:
@@ -35,16 +35,16 @@ Progress:
 | # | solver | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Nuhhder | 4389 | 98,446 | 1445 | 2944 |
-| 2 | mauselol | 111 | 4,536 | 107 | 4 |
+| 2 | mauselol | 113 | 4,633 | 109 | 4 |
 
 ## Models
 
 | # | model | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Muse Ember 1.1 | 1894 | 47,350 | 628 | 1266 |
-| 2 | SubQ Savant 1.4 | 1418 | 23,901 | 570 | 848 |
+| 2 | SubQ Savant 1.4 | 1419 | 23,950 | 571 | 848 |
 | 3 | Nemotron 3.5 Super VL | 585 | 16,650 | 103 | 482 |
-| 4 | Nemotron 3.5 | 233 | 6,954 | 44 | 189 |
+| 4 | Nemotron 3.5 | 234 | 7,002 | 45 | 189 |
 | 5 | Iceman Free | 298 | 5,350 | 153 | 145 |
 | 6 | DeepSeek V4.1 Flash | 53 | 2,137 | 43 | 10 |
 | 7 | Qwen 4 35B A3B | 7 | 257 | 7 | 0 |
@@ -58,7 +58,7 @@ Progress:
 |---|---|---|
 | 0-15 | 1342 | 14,062 |
 | 16-31 | 2476 | 59,906 |
-| 32-63 | 601 | 20,663 |
+| 32-63 | 603 | 20,760 |
 | 64-127 | 72 | 7,081 |
 | 128-255 | 9 | 1,270 |
 | 256-511 | 0 | 0 |
@@ -90,6 +90,8 @@ Progress:
 
 | when (UTC) | address | name | status |
 |---|---|---|---|
+| 2026-12-19 06:17 | 0x1402cd8f0 | ProcessAll | verified |
+| 2026-12-19 06:17 | 0x140332510 | AdjustCounterAndCallV270 | verified |
 | 2026-12-19 05:47 | 0x1402beb30 | Run | verified |
 | 2026-12-19 05:47 | 0x1402be080 | Run | verified |
 | 2026-12-19 05:47 | 0x140273a40 | DispatchAndRelease | verified |
@@ -103,5 +105,3 @@ Progress:
 | 2026-12-19 04:48 | 0x141976c40 | NotifyOwnerAndMark | verified |
 | 2026-12-19 04:48 | 0x141953800 | ForwardToOwner | verified |
 | 2026-12-19 04:48 | 0x141593210 | Clear | verified |
-| 2026-12-19 04:48 | 0x141716f50 | ClearBusySetReady | verified |
-| 2026-12-19 04:48 | 0x1419f3650 | CallGuarded | verified |
