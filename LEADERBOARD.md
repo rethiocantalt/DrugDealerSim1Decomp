@@ -3,7 +3,7 @@
 This is the **only ranking** in the project - there are no tiers or restrictions.
 It is regenerated automatically on every push to `main` by the `leaderboard`
 GitHub Action (`checker/leaderboard.py`), from `tracker/functions.csv`.
-Last tracker update: **2026-12-19 06:46** (UTC).
+Last tracker update: **2026-12-19 07:16** (UTC).
 
 | Column | Meaning |
 |---|---|
@@ -20,14 +20,14 @@ this automatically. Uncredited rows show as `unassigned`.
 
 ## Overall
 
-- **4,504** functions verified - **103,202** of 32,113,152 `.text` bytes (**0.321 %**)
-- 1,556 byte-exact matches, 2,948 semantic-verified
+- **4,505** functions verified - **103,282** of 32,113,152 `.text` bytes (**0.322 %**)
+- 1,557 byte-exact matches, 2,948 semantic-verified
 - 917 logged failures (see `tracker/failures.csv`)
 
 Progress:
 
 ```
------------------------- 0.321%
+------------------------ 0.322%
 ```
 
 ## Contributors
@@ -35,7 +35,7 @@ Progress:
 | # | solver | functions | bytes | byte-exact | semantic |
 |---|---|---|---|---|---|
 | 1 | Nuhhder | 4389 | 98,446 | 1445 | 2944 |
-| 2 | mauselol | 115 | 4,756 | 111 | 4 |
+| 2 | mauselol | 116 | 4,836 | 112 | 4 |
 
 ## Models
 
@@ -44,7 +44,7 @@ Progress:
 | 1 | Muse Ember 1.1 | 1894 | 47,350 | 628 | 1266 |
 | 2 | SubQ Savant 1.4 | 1420 | 23,997 | 572 | 848 |
 | 3 | Nemotron 3.5 Super VL | 585 | 16,650 | 103 | 482 |
-| 4 | Nemotron 3.5 | 234 | 7,002 | 45 | 189 |
+| 4 | Nemotron 3.5 | 235 | 7,082 | 46 | 189 |
 | 5 | Iceman Free | 298 | 5,350 | 153 | 145 |
 | 6 | DeepSeek V4.1 Flash | 53 | 2,137 | 43 | 10 |
 | 7 | Qwen 4 35B A3B | 8 | 333 | 8 | 0 |
@@ -59,7 +59,7 @@ Progress:
 | 0-15 | 1342 | 14,062 |
 | 16-31 | 2476 | 59,906 |
 | 32-63 | 604 | 20,807 |
-| 64-127 | 73 | 7,157 |
+| 64-127 | 74 | 7,237 |
 | 128-255 | 9 | 1,270 |
 | 256-511 | 0 | 0 |
 | 512-1023 | 0 | 0 |
@@ -90,6 +90,7 @@ Progress:
 
 | when (UTC) | address | name | status |
 |---|---|---|---|
+| 2026-12-19 07:16 | 0x1403d98a0 | CleanupManagedObject | verified |
 | 2026-12-19 06:46 | 0x14029d160 | Validate | verified |
 | 2026-12-19 06:46 | 0x14038fcc0 | Forward | verified |
 | 2026-12-19 06:17 | 0x1402cd8f0 | ProcessAll | verified |
@@ -104,4 +105,3 @@ Progress:
 | 2026-12-19 05:17 | 0x141d783d0 | RefreshResult | verified |
 | 2026-12-19 05:17 | 0x1401eeaa0 | ReadBit | verified |
 | 2026-12-19 05:17 | 0x1401dd640 | Resource_Release | verified |
-| 2026-12-19 04:48 | 0x141976c40 | NotifyOwnerAndMark | verified |
