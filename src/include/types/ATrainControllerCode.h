@@ -5,7 +5,7 @@
 class ATrainControllerCode {
 public:
     uint8 unknown_000[0x328];
-    class ATrainRealSegment* unknown_328;                       // 0x328 (read as a segment; no known name)
+    class ATrainRealSegment* unknown_328;                       // 0x328, our name: segment pointer kept apart from segments[10]; meaning unknown
     class ATrainRealSegment* segments[10];                      // 0x330
     class AActor* actorPath;                                    // 0x380
     TSubclassOf<class ATrainRealSegment> leaderBPLeader;        // 0x388

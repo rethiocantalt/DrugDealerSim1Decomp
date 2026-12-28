@@ -47,9 +47,9 @@ public:
     bool flag43e;                                               // 0x43e
     bool flag43f;                                               // 0x43f
     bool flag440;                                               // 0x440
-    bool flag441;                                               // 0x441
+    bool flag441;                                               // 0x441, our name: set with flag440 on the high-resistance path
     uint8 unknown_442[0x2];                                     // 0x442
-    int32 unknown_444;                                          // 0x444
+    int32 unknown_444;                                          // 0x444, our name: copies unknown_45c on the high-resistance path
     float shakeTimer;                                           // 0x448
     float shakeDuration;                                        // 0x44c
     float shakeAmplitude;                                       // 0x450
@@ -61,8 +61,8 @@ public:
     uint8 unknown_468[0x8];
     float unknown_470;                                          // 0x470
     float releaseScrewDriverAngle;                              // 0x474
-    float unknown_478;                                          // 0x478
-    bool flag47c;                                               // 0x47c
+    float unknown_478;                                          // 0x478, our name: reset to -1.0 on the failure path
+    bool flag47c;                                               // 0x47c, our name: cleared on the failure path
     uint8 unknown_47d[0x3];
     int32 extraReleaseCount;                                    // 0x480
     uint8 unknown_484[0x14];

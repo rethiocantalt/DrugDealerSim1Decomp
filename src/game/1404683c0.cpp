@@ -4,6 +4,7 @@
 // uses: ALockpickPuzzle::RandomizeShake = 0x1404853d0
 #include "types/ALockpickPuzzle.h"
 
+// NOTE: the flag* names and unknown_ fields below are our placeholders; their meanings are not known.
 void ALockpickPuzzle::ActionButtonPressed()
 {
     if (flag440 || flag43d)

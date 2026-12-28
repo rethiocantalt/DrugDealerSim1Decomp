@@ -14,6 +14,8 @@ float UAbsorbedSubstanceComp::GetDecompositedAmount(float time)
     float endTime = start + duration;
     if (time < start)
         return 0.0f;
+    // NOTE: the game emits separate scalar SSE loads of takenMass on these paths;
+    // plain field reads let the compiler merge them into one load.
     if (time >= endTime)
         return _mm_cvtss_f32(_mm_load_ss(&takenMass));
 
